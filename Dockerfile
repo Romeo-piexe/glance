@@ -11,3 +11,5 @@ COPY --from=builder /app/glance .
 
 EXPOSE 8080/tcp
 ENTRYPOINT ["/app/glance", "--config", "/app/config/glance.yml"]
+COPY dashboard.yml /app/config/glance.yml
+RUN mkdir -p /app/data/assets
