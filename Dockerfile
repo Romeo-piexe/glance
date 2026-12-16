@@ -13,3 +13,5 @@ EXPOSE 8080/tcp
 ENTRYPOINT ["/app/glance", "--config", "/app/config/glance.yml"]
 COPY dashboard.yml /app/config/glance.yml
 RUN mkdir -p /app/data/assets
+
+ENTRYPOINT ["/bin/sh", "-c", "mkdir -p /app/data/assets && exec /app/glance --config /app/config/glance.yml"]
