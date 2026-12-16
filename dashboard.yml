@@ -1,0 +1,60 @@
+server:
+  host: 0.0.0.0
+  port: 8080
+  assets-path: /app/data/assets
+auth:
+  secret-key: ${GLANCE_SECRET_KEY}
+  users:
+    admin:
+      password: ${GLANCE_PASSWORD}
+document:
+  head: |
+    <script>document.documentElement.lang='zh-CN'</script>
+theme:
+  background-color: 220 20 10
+  primary-color: 210 80 65
+pages:
+  - name: 好价仪表盘
+    columns:
+      - size: small
+        widgets:
+          - type: calendar
+            first-day-of-week: monday
+          - type: weather
+            location: Taicang, Jiangsu, China
+            units: metric
+            hour-format: 24h
+          - type: bookmarks
+            title: 显卡好价直达
+            groups:
+              - title: 什么值得买
+                links:
+                  - title: 什么值得买 RX 570
+                    url: https://search.smzdm.com/?c=home&s=RX570
+                  - title: 什么值得买 GTX 970
+                    url: https://search.smzdm.com/?c=home&s=GTX970
+              - title: 慢慢买
+                links:
+                  - title: 慢慢买好价爆料
+                    url: https://www.manmanbuy.com/haojia/
+                  - title: 慢慢买比价首页（搜 RX570 / GTX970）
+                    url: https://www.manmanbuy.com/
+              - title: 闲鱼
+                links:
+                  - title: 闲鱼 RX 570
+                    url: https://www.goofish.com/search?q=RX570
+                  - title: 闲鱼 GTX 970
+                    url: https://www.goofish.com/search?q=GTX970
+      - size: full
+        widgets:
+          - type: rss
+            title: 科技与好价资讯
+            limit: 30
+            collapse-after: 10
+            feeds:
+              - url: https://www.ithome.com/rss/
+                title: IT之家
+              - url: https://sspai.com/feed
+                title: 少数派
+              - url: https://36kr.com/feed
+                title: 36氪
