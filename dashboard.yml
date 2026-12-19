@@ -15,6 +15,14 @@ theme:
   primary-color: 210 80 65
 pages:
   - name: 好价仪表盘
+    head-widgets:
+      - type: markets
+        title: 纳指100与黄金
+        markets:
+          - symbol: ^NDX
+            name: 纳指100
+          - symbol: GC=F
+            name: 黄金
     columns:
       - size: small
         widgets:
